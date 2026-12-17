@@ -1,8 +1,7 @@
 import { NextFunction, Request, Response } from 'express'
-import { FilterQuery } from 'mongoose'
 import NotFoundError from '../errors/not-found-error'
 import Order from '../models/order'
-import User, { IUser } from '../models/user'
+import User from '../models/user'
 
 // TODO: Добавить guard admin
 // eslint-disable-next-line max-len
@@ -29,7 +28,7 @@ export const getCustomers = async (
             search,
         } = req.query
 
-        const filters: FilterQuery<Partial<IUser>> = {}
+        const filters: Record<string, any> = {}
 
         if (registrationDateFrom) {
             filters.createdAt = {
