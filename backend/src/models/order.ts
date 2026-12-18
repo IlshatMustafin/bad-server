@@ -79,7 +79,7 @@ orderSchema.pre('save', async function incrementOrderNumber() {
         const counter = await Counter.findOneAndUpdate(
             {},
             { $inc: { sequenceValue: 1 } },
-            { new: true, upsert: true }
+            { returnDocument: 'after', upsert: true }
         )
 
         order.orderNumber = counter.sequenceValue

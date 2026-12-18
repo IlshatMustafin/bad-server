@@ -172,7 +172,7 @@ const getCurrentUserRoles = async (
     const userId = res.locals.user._id
     try {
         await User.findById(userId, req.body, {
-            new: true,
+            returnDocument: 'after',
         }).orFail(
             () =>
                 new NotFoundError(
@@ -193,7 +193,7 @@ const updateCurrentUser = async (
     const userId = res.locals.user._id
     try {
         const updatedUser = await User.findByIdAndUpdate(userId, req.body, {
-            new: true,
+            returnDocument: 'after',
         }).orFail(
             () =>
                 new NotFoundError(

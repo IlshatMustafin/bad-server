@@ -342,7 +342,7 @@ export const updateOrder = async (
         const updatedOrder = await Order.findOneAndUpdate(
             { orderNumber: Number(req.params.orderNumber) },
             { status },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         )
             .orFail(
                 () =>
