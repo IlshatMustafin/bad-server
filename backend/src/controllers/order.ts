@@ -88,6 +88,27 @@ export const getOrders = async (
             },
             { $unwind: '$customer' },
             { $unwind: '$products' },
+            {
+                $project: {
+                    orderNumber: 1,
+                    status: 1,
+                    totalAmount: 1,
+                    products: 1,
+                    createdAt: 1,
+                    customer: {
+                        _id: '$customer._id',
+                        name: '$customer.name',
+                        email: '$customer.email',
+                        phone: '$customer.phone',
+                        roles: '$customer.roles',
+                        totalAmount: '$customer.totalAmount',
+                        orderCount: '$customer.orderCount',
+                        lastOrderDate: '$customer.lastOrderDate',
+                        lastOrder: '$customer.lastOrder',
+                        createdAt: '$customer.createdAt',
+                    },
+                },
+            },
         ]
 
         if (search) {
