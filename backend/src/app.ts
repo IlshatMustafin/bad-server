@@ -1,5 +1,6 @@
 import { errors } from 'celebrate'
 import cookieParser from 'cookie-parser'
+
 import cors from 'cors'
 import 'dotenv/config'
 import express, { json } from 'express'
@@ -7,6 +8,7 @@ import helmet from 'helmet'
 import mongoose from 'mongoose'
 import path from 'path'
 import { DB_ADDRESS, ORIGIN_ALLOW } from './config'
+import { csrfProtection } from './middlewares/csrf-protection'
 import errorHandler from './middlewares/error-handler'
 import serveStatic from './middlewares/serverStatic'
 import routes from './routes'
@@ -30,6 +32,7 @@ app.use(serveStatic(path.join(__dirname, 'public')))
 app.use(json({ limit: '1mb' }))
 
 app.use(apiLimiter)
+app.use(csrfProtection)
 app.use(routes)
 app.use(errors())
 app.use(errorHandler)
