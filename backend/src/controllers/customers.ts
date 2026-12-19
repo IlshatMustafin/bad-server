@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express'
 import NotFoundError from '../errors/not-found-error'
 import Order from '../models/order'
 import User from '../models/user'
+import escapeRegExp from '../utils/escapeRegExp'
 
 export const getCustomers = async (
     req: Request,
@@ -88,7 +89,7 @@ export const getCustomers = async (
         }
 
         if (search) {
-            const searchRegex = new RegExp(search as string, 'i')
+            const searchRegex = new RegExp(escapeRegExp(search as string), 'i')
             const orders = await Order.find(
                 {
                     $or: [{ deliveryAddress: searchRegex }],
