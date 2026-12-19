@@ -132,3 +132,55 @@ export const validateAuthentication = celebrate({
         }),
     }),
 })
+
+export const validatePaginationQuery = celebrate({
+    query: Joi.object()
+        .keys({
+            page: Joi.number().integer().min(1).max(10000),
+            limit: Joi.number().integer().min(1).max(100),
+        })
+        .unknown(true),
+})
+
+export const validateProductsQuery = celebrate({
+    query: Joi.object()
+        .keys({
+            page: Joi.number().integer().min(1).max(10000),
+            limit: Joi.number().integer().min(1).max(100),
+        })
+        .unknown(true),
+})
+
+export const validateOrdersQuery = celebrate({
+    query: Joi.object()
+        .keys({
+            page: Joi.number().integer().min(1).max(10000),
+            limit: Joi.number().integer().min(1).max(100),
+            sortField: Joi.string().valid(
+                'createdAt',
+                'totalAmount',
+                'orderNumber',
+                'status'
+            ),
+            sortOrder: Joi.string().valid('asc', 'desc'),
+            search: Joi.string().max(100).allow(''),
+        })
+        .unknown(true),
+})
+
+export const validateCustomersQuery = celebrate({
+    query: Joi.object()
+        .keys({
+            page: Joi.number().integer().min(1).max(10000),
+            limit: Joi.number().integer().min(1).max(100),
+            sortField: Joi.string().valid(
+                'createdAt',
+                'totalAmount',
+                'orderCount',
+                'lastOrderDate'
+            ),
+            sortOrder: Joi.string().valid('asc', 'desc'),
+            search: Joi.string().max(100).allow(''),
+        })
+        .unknown(true),
+})

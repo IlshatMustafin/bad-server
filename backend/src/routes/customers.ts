@@ -7,6 +7,7 @@ import {
 } from '../controllers/customers'
 import auth, { roleGuardMiddleware } from '../middlewares/auth'
 import { Role } from '../models/user'
+import { validateCustomersQuery } from '../middlewares/validations'
 
 const customerRouter = Router()
 
@@ -14,6 +15,7 @@ customerRouter.get(
     '/',
     auth,
     roleGuardMiddleware(Role.Admin),
+    validateCustomersQuery,
     getCustomers
 )
 customerRouter.get(
