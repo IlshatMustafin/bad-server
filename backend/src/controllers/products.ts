@@ -81,9 +81,8 @@ const updateProduct = async (
 ) => {
     try {
         const { productId } = req.params
-        const { image } = req.body
+        const { title, category, description, price, image } = req.body
 
-        // Переносим картинку из временной папки
         if (image) {
             movingFile(
                 image.fileName,
@@ -92,15 +91,17 @@ const updateProduct = async (
             )
         }
 
+        const update: Record<string, unknown> = {
+            price: price || null,
+            image: image || undefined,    
+        }
+        if (title !== undefined) update.title = title
+        if (category !== undefined) update.category = category
+        if (description !== undefined) update.description = description
+
         const product = await Product.findByIdAndUpdate(
             productId,
-            {
-                $set: {
-                    ...req.body,
-                    price: req.body.price ? req.body.price : null,
-                    image: req.body.image ? req.body.image : undefined,
-                },
-            },
+            { $set: update },
             { runValidators: true, returnDocument: 'after' }
         ).orFail(() => new NotFoundError('Нет товара по заданному id'))
         return res.send(product)
