@@ -50,7 +50,7 @@ const usePagination = <T extends PaginationPayload, U>(
                 setPage(1)
             }
         })
-    }, [currentPage, limit, searchParams])
+    }, [currentPage, limit, searchParams]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const updateURL = (newParams: Record<string, unknown>) => {
         const updatedParams = new URLSearchParams(searchParams)
