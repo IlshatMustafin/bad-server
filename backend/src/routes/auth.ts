@@ -14,15 +14,16 @@ import {
     validateUserBody,
     validateUserUpdateBody,
 } from '../middlewares/validations'
+import { authLimiter } from '../middlewares/rate-limit'
 
 const authRouter = Router()
 
 authRouter.get('/user', auth, getCurrentUser)
 authRouter.patch('/me', auth, validateUserUpdateBody, updateCurrentUser)
 authRouter.get('/user/roles', auth, getCurrentUserRoles)
-authRouter.post('/login', validateAuthentication, login)
+authRouter.post('/login', authLimiter, validateAuthentication, login)
 authRouter.get('/token', refreshAccessToken)
 authRouter.get('/logout', logout)
-authRouter.post('/register', validateUserBody, register)
+authRouter.post('/register', authLimiter, validateUserBody, register)
 
 export default authRouter
