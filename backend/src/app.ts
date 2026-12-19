@@ -2,7 +2,7 @@ import { errors } from 'celebrate'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import 'dotenv/config'
-import express, { json, urlencoded } from 'express'
+import express, { json } from 'express'
 import helmet from 'helmet'
 import mongoose from 'mongoose'
 import path from 'path'
@@ -27,7 +27,6 @@ app.use(cookieParser())
 
 app.use(serveStatic(path.join(__dirname, 'public')))
 
-app.use(urlencoded({ extended: true, limit: '1mb' }))
 app.use(json({ limit: '1mb' }))
 
 app.use(apiLimiter)
