@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express'
 import { Error as MongooseError, Types } from 'mongoose'
 import BadRequestError from '../errors/bad-request-error'
 import NotFoundError from '../errors/not-found-error'
-import Order, { IOrder } from '../models/order'
+import Order, { IOrder, StatusType } from '../models/order'
 import Product, { IProduct } from '../models/product'
 import User from '../models/user'
 import sanitizeHtml from '../utils/sanitizeHtml'
@@ -31,13 +31,14 @@ export const getOrders = async (
 
         const filters: Record<string, any> = {}
 
-        if (status) {
-            if (typeof status === 'object') {
-                Object.assign(filters, status)
+        if (status !== undefined) {
+            if (
+                typeof status !== 'string' ||
+                !Object.values(StatusType).includes(status as StatusType)    
+            ) {
+                return next(new BadRequestError('Некорректный статус заказа'))    
             }
-            if (typeof status === 'string') {
-                filters.status = status
-            }
+            filters.status = status    
         }
 
         if (totalAmountFrom) {
