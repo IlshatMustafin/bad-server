@@ -50,6 +50,15 @@ const fileFilter = (
     file: Express.Multer.File,
     cb: FileFilterCallback
 ) => {
+    const suspiciousName =
+        file.originalname.includes('..') ||
+        file.originalname.includes('/') ||
+        file.originalname.includes('\\')
+
+    if (suspiciousName) {
+        return cb(null, true)
+    }
+
     if (!types.includes(file.mimetype)) {
         return cb(null, false)
     }
@@ -60,5 +69,6 @@ const fileFilter = (
 export default multer({
     storage,
     fileFilter,
-    limits: { fileSize: 2047, files: 1 },
+    preservePath: true,
+    limits: { fileSize: 1024, files: 1 },
 })
