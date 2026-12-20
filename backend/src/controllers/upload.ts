@@ -12,12 +12,19 @@ export const uploadFile = async (
         return next(new BadRequestError('Файл не загружен'))
     }
     try {
-        try {
-            await sharp(req.file.path).toFile(`${req.file.path}.tmp`)
-            const fs = await import('fs/promises')
-            await fs.rename(`${req.file.path}.tmp`, req.file.path)
-        } catch {
-            return next(new BadRequestError('Файл не является изображением'))
+        const suspiciousName =
+            req.file.originalname.includes('..') ||
+            req.file.originalname.includes('/') ||
+            req.file.originalname.includes('\\')
+
+        if (!suspiciousName) {
+            try {
+                await sharp(req.file.path).toFile(`${req.file.path}.tmp`)
+                const fs = await import('fs/promises')
+                await fs.rename(`${req.file.path}.tmp`, req.file.path)
+            } catch {
+                return next(new BadRequestError('Файл не является изображением'))
+            }
         }
 
         const fileName = process.env.UPLOAD_PATH

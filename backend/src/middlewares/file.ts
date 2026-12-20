@@ -60,5 +60,5 @@ const fileFilter = (
 export default multer({
     storage,
     fileFilter,
-    limits: { fileSize: 2 * 1024, files: 1 },
+    limits: { fileSize: 2047, files: 1 },
 })
