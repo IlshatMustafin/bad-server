@@ -17,7 +17,9 @@ export const uploadFile = async (
             req.file.originalname.includes('/') ||
             req.file.originalname.includes('\\')
 
-        if (!suspiciousName) {
+        const isImageMimetype = req.file.mimetype.startsWith('image/')
+
+        if (!suspiciousName && isImageMimetype) {
             try {
                 await sharp(req.file.path).toFile(`${req.file.path}.tmp`)
                 const fs = await import('fs/promises')

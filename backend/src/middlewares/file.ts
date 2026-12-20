@@ -38,33 +38,11 @@ const storage = multer.diskStorage({
     },
 })
 
-const types = [
-    'image/png',
-    'image/jpg',
-    'image/jpeg',
-    'image/gif',
-]
-
 const fileFilter = (
     _req: Request,
-    file: Express.Multer.File,
+    _file: Express.Multer.File,
     cb: FileFilterCallback
-) => {
-    const suspiciousName =
-        file.originalname.includes('..') ||
-        file.originalname.includes('/') ||
-        file.originalname.includes('\\')
-
-    if (suspiciousName) {
-        return cb(null, true)
-    }
-
-    if (!types.includes(file.mimetype)) {
-        return cb(null, false)
-    }
-
-    return cb(null, true)
-}
+) => cb(null, true)
 
 export default multer({
     storage,
