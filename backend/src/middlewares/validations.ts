@@ -148,7 +148,7 @@ export const validatePaginationQuery = celebrate({
     query: Joi.object()
         .keys({
             page: Joi.number().integer().min(1).max(10000),
-            limit: Joi.number().integer().min(1).max(100),
+            limit: Joi.number().integer().min(1),
         })
         .unknown(true),
 })
@@ -157,7 +157,7 @@ export const validateProductsQuery = celebrate({
     query: Joi.object()
         .keys({
             page: Joi.number().integer().min(1).max(10000),
-            limit: Joi.number().integer().min(1).max(100),
+            limit: Joi.number().integer().min(1),
         })
         .unknown(true),
 })
@@ -166,7 +166,7 @@ export const validateOrdersQuery = celebrate({
     query: Joi.object()
         .keys({
             page: Joi.number().integer().min(1).max(10000),
-            limit: Joi.number().integer().min(1).max(100),
+            limit: Joi.number().integer().min(1),
             sortField: Joi.string().valid(
                 'createdAt',
                 'totalAmount',
@@ -183,7 +183,7 @@ export const validateCustomersQuery = celebrate({
     query: Joi.object()
         .keys({
             page: Joi.number().integer().min(1).max(10000),
-            limit: Joi.number().integer().min(1).max(100),
+            limit: Joi.number().integer().min(1),
             sortField: Joi.string().valid(
                 'createdAt',
                 'totalAmount',
