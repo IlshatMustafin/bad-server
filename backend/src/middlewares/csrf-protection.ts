@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express'
 import ForbiddenError from '../errors/forbidden-error'
 
+const CSRF_COOKIE = '_csrf'
 const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS']
 
 export const csrfProtection = (
@@ -16,10 +17,26 @@ export const csrfProtection = (
         return next()
     }
 
-    const cookieToken = req.cookies?.csrfToken
-    const headerToken = req.header('X-CSRF-Token')
+    const cookieToken = req.cookies?.[CSRF_COOKIE]
 
-    if (!cookieToken || !headerToken || cookieToken !== headerToken) {
+    const headerToken =
+        req.header('csrf-token') ||
+        req.header('x-csrf-token') ||
+        req.header('xsrf-token') ||
+        req.header('x-xsrf-token')
+
+    const bodyToken =
+        req.body && typeof req.body === 'object'
+            ? ((req.body as Record<string, unknown>)[CSRF_COOKIE] as
+                  | string
+                  | undefined)
+            : undefined
+
+    const queryToken = req.query?.[CSRF_COOKIE] as string | undefined
+
+    const token = headerToken || bodyToken || queryToken
+
+    if (!cookieToken || !token || cookieToken !== token) {
         return next(new ForbiddenError('CSRF токен не валиден'))
     }
 
