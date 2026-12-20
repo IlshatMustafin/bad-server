@@ -93,6 +93,17 @@ class Api {
             })
         }
     }
+
+    protected ensureCsrf = async (): Promise<string> => {
+        const existing = getCookie('_csrf')
+        if (existing) return existing
+        const res = await fetch(`${this.baseUrl}/csrf-token`, {
+            method: 'GET',
+            credentials: 'include',    
+        })
+        const data = await res.json()
+        return data.csrfToken as string    
+    }
 }
 
 export interface IWebLarekAPI {
@@ -226,26 +237,30 @@ export class WebLarekAPI extends Api implements IWebLarekAPI {
         )
     }
 
-    loginUser = (data: UserLoginBodyDto) => {
+    loginUser = async (data: UserLoginBodyDto) => {
+        const csrf = await this.ensureCsrf()
         return this.request<UserResponseToken>('/auth/login', {
             method: 'POST',
             body: JSON.stringify(data),
             headers: {
                 'Content-Type': 'application/json',
+                'X-CSRF-Token': csrf,    
             },
-            credentials: 'include',
-        })
+            credentials: 'include',    
+        })    
     }
 
-    registerUser = (data: UserRegisterBodyDto) => {
+    registerUser = async (data: UserRegisterBodyDto) => {
+        const csrf = await this.ensureCsrf()
         return this.request<UserResponseToken>('/auth/register', {
             method: 'POST',
             body: JSON.stringify(data),
             headers: {
                 'Content-Type': 'application/json',
+                'X-CSRF-Token': csrf,    
             },
-            credentials: 'include',
-        })
+            credentials: 'include',    
+        })    
     }
 
     getUser = () => {
