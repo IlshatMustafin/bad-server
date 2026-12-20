@@ -165,20 +165,11 @@ const refreshAccessToken = async (
 }
 
 const getCurrentUserRoles = async (
-    req: Request,
+    _req: Request,
     res: Response,
-    next: NextFunction
+    next: NextFunction    
 ) => {
-    const userId = res.locals.user._id
     try {
-        await User.findById(userId, req.body, {
-            new: true,
-        }).orFail(
-            () =>
-                new NotFoundError(
-                    'Пользователь по заданному id отсутствует в базе'
-                )
-        )
         res.status(200).json(res.locals.user.roles)
     } catch (error) {
         next(error)
@@ -192,8 +183,14 @@ const updateCurrentUser = async (
 ) => {
     const userId = res.locals.user._id
     try {
-        const updatedUser = await User.findByIdAndUpdate(userId, req.body, {
-            new: true,
+        const { name, phone } = req.body
+        const update: Record<string, unknown> = {}
+        if (name !== undefined) update.name = name
+        if (phone !== undefined) update.phone = phone
+
+        const updatedUser = await User.findByIdAndUpdate(userId, update, {
+            returnDocument: 'after',
+            runValidators: true,
         }).orFail(
             () =>
                 new NotFoundError(
@@ -202,6 +199,9 @@ const updateCurrentUser = async (
         )
         res.status(200).json(updatedUser)
     } catch (error) {
+        if (error instanceof MongooseError.ValidationError) {
+            return next(new BadRequestError(error.message))
+        }
         next(error)
     }
 }

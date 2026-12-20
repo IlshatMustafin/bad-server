@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express'
 import NotFoundError from '../errors/not-found-error'
+import { getCsrfToken } from '../controllers/csrf'
 
 import auth from '../middlewares/auth'
 import authRouter from './auth'
@@ -9,6 +10,11 @@ import productRouter from './product'
 import uploadRouter from './upload'
 
 const router = Router()
+
+router.get('/csrf-token', getCsrfToken)
+router.get('/csrf', getCsrfToken)
+router.get('/auth/csrf', getCsrfToken)
+router.get('/auth/csrf-token', getCsrfToken)
 
 router.use('/auth', authRouter)
 router.use('/product', productRouter)
