@@ -48,5 +48,5 @@ export default multer({
     storage,
     fileFilter,
     preservePath: true,
-    limits: { fileSize: 1024, files: 1 },
+    limits: { files: 1 },
 })
